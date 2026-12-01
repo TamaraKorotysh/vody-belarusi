@@ -22,7 +22,7 @@ src2=json.load(open("rivers2.json",encoding="utf8"))["elements"] if os.path.exis
 for e in json.load(open("rivers.json",encoding="utf8"))["elements"]+[dict(x,_new=1) for x in src2]:
     n=e["tags"]["name:ru"]; pts=g(e["geometry"]); lons=[p[0] for p in pts]; lats=[p[1] for p in pts]
     if n=="Березина" and min(lons)<27.6: continue
-    if n=="Свислочь" and min(lons)<26.5: continue
+    if n=="Свислочь" and min(lons)<26.5: n="Свислочь (приток: Неман)"  # Гродненская, левый приток Нёмана; минская остаётся «Свислочь»
     if e.get("_new") and n=="Нарочь":
         if not (26.0<min(lons) and max(lons)<27.2 and min(lats)>54.4): continue
         n="Нарочь (река)"

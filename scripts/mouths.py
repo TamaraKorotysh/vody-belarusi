@@ -30,6 +30,9 @@ def named_mouths(rivers, lakes):
     for n, t in out.items():
         if n not in rivers: continue
         t = t.replace("Река ", "").replace("Рака ", "").replace("озеро ", "").replace(" озеро", "")
+        if t in rivers or t in lakes:
+            if t != n: res[n] = t
+            continue
         head = re.split(r"[,—(]", t)[0].strip()
         hit = next((k for k in keys if k == head), None) or next((k for k in keys if k != n and (head.startswith(k) or k.startswith(head + " ("))), None)
         if "Заславское" in t and "Заславское водохранилище" in lakes: hit = "Заславское водохранилище"

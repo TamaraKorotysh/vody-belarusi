@@ -48,7 +48,7 @@ for e in json.load(open("rivers.json",encoding="utf8"))["elements"]:
     n=e["tags"]["name:ru"]; pts=g(e["geometry"])
     lons=[p[0] for p in pts]
     if n=="Березина" and min(lons)<27.6: continue
-    if n=="Свислочь" and min(lons)<26.5: continue
+    if n=="Свислочь" and min(lons)<26.5: n="Свислочь (приток: Неман)"  # Гродненская, левый приток Нёмана
     # split at extent
     seg=[];
     for q in pts:

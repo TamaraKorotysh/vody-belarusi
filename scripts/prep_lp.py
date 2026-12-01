@@ -343,7 +343,7 @@ for n, ro in rivers_out.items():
 out = {"pts": np.round(np.c_[P[:, 0], y, P[:, 1]], 3).ravel().tolist(), "m": np.round(m).astype(int).tolist(), 
        "border": D["border"], "borderY": np.round(yof(meters(bx, bz)), 3).tolist(),
        "rivers": rivers_out, "lakes": lakes_out, "cities": D["cities"], "ys": YS, "marks": marks_out, "pit": pit_range}
-s = json.dumps(out, ensure_ascii=False, separators=(",", ":")); open("lp.json", "w", encoding="utf8").write(s); print("bytes", len(s))
+s = json.dumps(out, ensure_ascii=False, separators=(",", ":")); open("lp_build.json", "w", encoding="utf8").write(s); print("bytes", len(s))
 
 # ---- lake water surfaces: their own irregular triangles
 drop = []
@@ -385,4 +385,5 @@ for n, lk in lakes_out.items():
     print(n, len(Q), len(T))
 for n in drop: print("lake too small to draw:", n); lakes_out.pop(n)
 out["lakes"] = lakes_out
-s = json.dumps(out, ensure_ascii=False, separators=(",", ":")); open("lp.json", "w", encoding="utf8").write(s); print("bytes", len(s))
+s = json.dumps(out, ensure_ascii=False, separators=(",", ":")); open("lp_build.json", "w", encoding="utf8").write(s); print("bytes", len(s))
+os.replace("lp_build.json", "lp.json")
