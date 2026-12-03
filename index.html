@@ -1581,7 +1581,7 @@ const tangentAt=(l,i)=>{const a=l[Math.max(0,i-2)],b=l[Math.min(l.length-1,i+2)]
       const lg=new THREE.BufferGeometry();lg.setAttribute("position",new THREE.Float32BufferAttribute(cab,3));b.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:"#f7f4ee"})));
       scene.add(b);sozhBridge=b}}
   // 7. Grodno: the Kalozha church of grey stone above the Neman, its fallen river wall made good in timber
-  {let [x,z]=LL(23.8100,53.6772);[x,z]=bankSpot(x,z,.22,0,-1);const s=sight(x,z,.12,"Коложская церковь","Каложа",0,1.8),g=s.g;
+  {let [x,z]=LL(23.8100,53.6772);[x,z]=bankSpot(x,z,.22,.7,-.7);const s=sight(x,z,.12,"Коложская церковь","Каложа",0,1.8),g=s.g;
     piece(g,new THREE.BoxGeometry(.13,.08,.095),stone,0,.04,0);
     piece(g,new THREE.BoxGeometry(.06,.08,.004),"#6f5236",.035,.04,.0495);
     piece(g,gable(.13,.1,.035),"#6d6a64",0,.08,0);
