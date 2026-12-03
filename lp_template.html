@@ -904,7 +904,7 @@ const tangentAt=(l,i)=>{const a=l[Math.max(0,i-2)],b=l[Math.min(l.length-1,i+2)]
     piece(g,new THREE.BoxGeometry(.028,.01,.1),"#b49a72",0,.004,.15);                   // the dam
     s.top=.19}
   // 5. Polotsk: the white St Sophia Cathedral with its two towers above the Western Dvina
-  {let [x,z]=LL(28.7565,55.4862);[x,z]=bankSpot(x,z,.25,-.4,-1);const s=sight(x,z,.16,"Софийский собор","Сафійскі сабор",.25,1.6),g=s.g;
+  {let [x,z]=LL(28.7565,55.4862);[x,z]=bankSpot(x,z,.25,0,-1);const s=sight(x,z,.16,"Софийский собор","Сафійскі сабор",.25,1.6),g=s.g;
     piece(g,new THREE.BoxGeometry(.15,.075,.095),white,0,.0375,0);
     piece(g,gable(.15,.1,.034),"#7d8a86",0,.075,0);
     piece(g,new THREE.CylinderGeometry(.038,.038,.07,8,1,false,0,Math.PI),white,.075,.035,0);
